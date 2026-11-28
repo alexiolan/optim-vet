@@ -167,7 +167,7 @@ test('press links and review controls', () => each((h) => {
   assert.equal(btns.length, 2);
   btns.forEach((b) => assert.ok(has(b, 'hidden')));
 }));
-test('#gallery: 6–8 thumbnail links to ≤1600w images with localized alt', () => each((h, l) => {
+test('#gallery: 6–8 thumbnail links to ≤1600w images with localized alt', () => each((h) => {
   const s = section(h, 'gallery');
   const links = s.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) ?? [];
   assert.ok(links.length >= 6 && links.length <= 8, `${links.length}`);

@@ -31,11 +31,17 @@ const btn = 'inline-flex min-h-13 items-center justify-center gap-2.5 rounded-fu
 <script is:inline>
   {
     const bar = document.getElementById('call-bar');
-    const seen = new Set();
+    const ctas = [...document.querySelectorAll('[data-cta]')];
+    const inView = (el) => {
+      const r = el.getBoundingClientRect();
+      return r.bottom > 0 && r.top < innerHeight;
+    };
+    const seen = new Set(ctas.filter(inView));
+    bar.toggleAttribute('data-bar-hidden', seen.size > 0);
     const io = new IntersectionObserver((entries) => {
       entries.forEach((e) => seen[e.isIntersecting ? 'add' : 'delete'](e.target));
       bar.toggleAttribute('data-bar-hidden', seen.size > 0);
     });
-    document.querySelectorAll('[data-cta]').forEach((el) => io.observe(el));
+    ctas.forEach((el) => io.observe(el));
   }
 </script>
