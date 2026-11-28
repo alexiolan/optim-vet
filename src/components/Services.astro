@@ -48,8 +48,7 @@ const t = getDict(Astro.props.locale).services;
         class="inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-sky px-5 md:px-6.5 text-[1.0625rem] font-extrabold text-navy tabular-nums transition-[background-color,scale] duration-180 ease-calm hover:bg-sky-hover active:scale-97 md:w-auto"
       >
         <Icon name="phone" className="size-5 shrink-0" />
-        {t.priceCta}{' '}
-        <span class="whitespace-nowrap">{clinic.phone.local}</span>
+        <span>{t.priceCta} <span class="whitespace-nowrap">{clinic.phone.local}</span></span>
       </a>
     </div>
   </div>
