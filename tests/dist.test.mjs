@@ -13,12 +13,22 @@ const attr = (tag, a) => tag.match(new RegExp(`\\s${a}="([^"]*)"`))?.[1];
 const has = (tag, a) => new RegExp(`\\s${a}(=|\\s|>|/)`).test(tag);
 const section = (h, id) => { const m = h.match(new RegExp(`<section\\b[^>]*\\sid="${id}"[\\s\\S]*?</section>`)); assert.ok(m, `#${id} missing`); return m[0]; };
 const files = (ext) => readdirSync(DIST, { recursive: true, withFileTypes: true }).filter((e) => e.isFile() && e.name.endsWith(ext)).map((e) => join(e.parentPath, e.name));
-const SITE = 'https://alexiolan.github.io/optim-vet/';
+const cfg = (await import('../astro.config.mjs')).default;
+const SITE = new URL(cfg.base.replace(/\/?$/, '/'), cfg.site).href;
+const BASE = new URL(SITE).pathname;
+const DEMO = process.env.PUBLIC_DEMO !== 'false';
 
 test('html lang per locale', () => each((h, l) => assert.match(h, new RegExp(`<html[^>]*lang="${l}"`))));
 test('demo mode: noindex, robots Disallow, no sitemap', () => {
-  each((h) => assert.ok(tags(h, 'meta').some((t) => attr(t, 'name') === 'robots' && attr(t, 'content') === 'noindex, nofollow')));
-  assert.match(read('robots.txt'), /Disallow: \//);
+  const noindex = (h) => tags(h, 'meta').some((t) => attr(t, 'name') === 'robots');
+  each((h) => assert.equal(noindex(h), DEMO));
+  if (DEMO) {
+    each((h) => assert.ok(tags(h, 'meta').some((t) => attr(t, 'name') === 'robots' && attr(t, 'content') === 'noindex, nofollow')));
+    assert.match(read('robots.txt'), /Disallow: \//);
+  } else {
+    assert.match(read('robots.txt'), /Allow: \//);
+    assert.doesNotMatch(read('robots.txt'), /Disallow: \//);
+  }
   assert.ok(!files('.xml').some((f) => f.includes('sitemap')));
 });
 test('canonical and hreflang are built from site + base', () => {
@@ -35,7 +45,7 @@ test('canonical and hreflang are built from site + base', () => {
 test('every root-relative URL carries the base', () => each((h) => {
   const urls = [...h.matchAll(/\s(?:href|src)="(\/[^"]*)"/g)].map((m) => m[1])
     .concat([...h.matchAll(/\ssrcset="([^"]*)"/g)].flatMap((m) => m[1].split(',').map((s) => s.trim().split(' ')[0])));
-  for (const u of urls.filter((u) => u.startsWith('/') && !u.startsWith('//'))) assert.ok(u.startsWith('/optim-vet/'), u);
+  for (const u of urls.filter((u) => u.startsWith('/') && !u.startsWith('//'))) assert.ok(u.startsWith(BASE), u);
 }));
 test('JSON-LD is VeterinaryCare without aggregateRating', () => each((h) => {
   const ld = JSON.parse(h.match(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/)[1]);
@@ -60,7 +70,7 @@ test('no hydrated islands and JS within 15 KB gzip', () => {
     const walk = (code, dir) => {
       total += gzipSync(code).length;
       for (const [, spec] of code.matchAll(IMPORT)) {
-        const file = spec.startsWith('/optim-vet/') ? join(DIST, spec.slice('/optim-vet/'.length)) : join(dir, spec);
+        const file = spec.startsWith(BASE) ? join(DIST, spec.slice(BASE.length)) : join(dir, spec);
         if (seen.has(file)) continue;
         seen.add(file);
         walk(readFileSync(file, 'utf8'), dirname(file));
@@ -80,9 +90,9 @@ test('no hydrated islands and JS within 15 KB gzip', () => {
 test('language switch: links with base, hreflang, aria-current', () => {
   const lang = (h) => tags(h, 'a').filter((t) => has(t, 'hreflang') && !attr(t, 'rel'));
   const ro = lang(page.ro), ru = lang(page.ru);
-  assert.ok(ro.some((t) => attr(t, 'href') === '/optim-vet/ru/' && attr(t, 'hreflang') === 'ru'));
+  assert.ok(ro.some((t) => attr(t, 'href') === BASE + 'ru/' && attr(t, 'hreflang') === 'ru'));
   assert.ok(ro.some((t) => attr(t, 'hreflang') === 'ro' && attr(t, 'aria-current') === 'page'));
-  assert.ok(ru.some((t) => attr(t, 'href') === '/optim-vet/' && attr(t, 'hreflang') === 'ro'));
+  assert.ok(ru.some((t) => attr(t, 'href') === BASE && attr(t, 'hreflang') === 'ro'));
   assert.ok(ru.some((t) => attr(t, 'hreflang') === 'ru' && attr(t, 'aria-current') === 'page'));
 });
 test('every tel: link is tel:+37378150263, at least header + bar + footer', () => each((h) => {
@@ -94,7 +104,7 @@ test('menu dialog, mobile bar and footer legal line', () => each((h, l) => {
   assert.match(h, /<dialog\b[^>]*id="menu"/);
   assert.ok(tags(h, 'button').some((t) => attr(t, 'aria-controls') === 'menu'));
   assert.ok(h.includes('© 2026 OPTIM-VET S.R.L.'));
-  assert.ok(h.includes(l === 'ro' ? 'Versiune demonstrativă' : 'Демонстрационная версия'));
+  assert.equal(h.includes(l === 'ro' ? 'Versiune demonstrativă' : 'Демонстрационная версия'), DEMO);
 }));
 test('one h1 with the hero headline per locale', () => {
   for (const [l, title] of [['ro', 'Aceeași grijă pentru fiecare animal, de acasă sau de pe stradă.'], ['ru', 'Одинаковая забота о каждом животном — из дома или с улицы.']]) {
@@ -161,7 +171,7 @@ test('#gallery: 6–8 thumbnail links to ≤1600w images with localized alt', ()
   const s = section(h, 'gallery');
   const links = s.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) ?? [];
   assert.ok(links.length >= 6 && links.length <= 8, `${links.length}`);
-  links.forEach((a) => { assert.match(attr(a.match(/<a\b[^>]*>/)[0], 'href'), /^\/optim-vet\/_astro\//); assert.ok(attr(tags(a, 'img')[0], 'alt').length > 5); });
+  links.forEach((a) => { assert.match(attr(a.match(/<a\b[^>]*>/)[0], 'href'), new RegExp(`^${BASE}_astro/`)); assert.ok(attr(tags(a, 'img')[0], 'alt').length > 5); });
 }));
 test('lightbox dialog: close form, counter, controls', () => each((h) => {
   const d = h.match(/<dialog\b[^>]*id="lightbox"[\s\S]*?<\/dialog>/);

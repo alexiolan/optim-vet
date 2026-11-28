@@ -36,6 +36,9 @@ test('JSON-LD is VeterinaryCare built from clinic data, without aggregateRating'
   assert.deepEqual(ld.openingHoursSpecification.map((s: any) => [s.dayOfWeek, s.opens, s.closes]),
     clinic.hours.map((h) => [h.days, h.open, h.close]));
 });
+test('hero chip relies on every opening time being equal', () => {
+  assert.ok(clinic.hours.every((h) => h.open === clinic.hours[0].open));
+});
 test('phone and hours live only in clinic.ts', () => {
   for (const f of srcFiles()) {
     if (f.endsWith(join('data', 'clinic.ts')) || f.includes(join('src', 'content'))) continue;
