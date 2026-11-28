@@ -1,0 +1,46 @@
+---
+import logoWhite from '../assets/brand/logo-white.svg';
+import { Hours } from './Hours.tsx';
+import { clinic } from '../data/clinic.ts';
+import { getDict } from '../i18n/index.ts';
+import type { Locale } from '../i18n/index.ts';
+import { isDemo } from '../lib/env.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const heading = 'mb-2 font-extrabold text-white';
+---
+
+<footer
+  class="rounded-t-slab-sm bg-navy pt-12 pb-[calc(var(--bar-h)+40px+env(safe-area-inset-bottom))] leading-[1.7] text-mist md:rounded-t-slab md:pt-16 md:pb-14 [&_:focus-visible]:outline-white"
+>
+  <div class="mx-auto grid max-w-wrap grid-cols-1 gap-7 px-4.5 sm:grid-cols-2 md:px-6 lg:grid-cols-[1.2fr_1fr_1fr_1fr] lg:gap-10">
+    <div class="sm:col-span-2 lg:col-span-1">
+      <img src={logoWhite.src} width={logoWhite.width} height={logoWhite.height} alt={clinic.name} class="h-14 w-auto" />
+    </div>
+    <div>
+      <h2 class={heading}>{t.footer.address}</h2>
+      <p lang={locale === 'ro' ? undefined : 'ro'}>
+        {clinic.address.street}<br />{clinic.address.district}, {clinic.address.city}
+      </p>
+    </div>
+    <div>
+      <h2 class={heading}>{t.footer.hours}</h2>
+      <Hours locale={locale} variant="footer" />
+    </div>
+    <div>
+      <h2 class={heading}>{t.footer.contact}</h2>
+      <p>
+        <a href={clinic.phone.tel} class="tabular-nums underline decoration-white/45 underline-offset-3">{clinic.phone.intl}</a>
+      </p>
+    </div>
+  </div>
+  <div class="mx-auto mt-10 flex max-w-wrap flex-col gap-1 px-4.5 text-sm md:px-6 lg:flex-row lg:justify-between">
+    <p>© 2026 {clinic.legalName}</p>
+    {isDemo && <p>{t.footer.demoNote}</p>}
+  </div>
+</footer>

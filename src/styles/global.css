@@ -38,6 +38,7 @@
 
 :root {
   --header-h: 64px;
+  --bar-h: 68px;
 }
 
 @media (min-width: 1024px) {
@@ -59,10 +60,58 @@ html {
   }
 }
 
-:focus-visible {
-  outline: 3px solid var(--color-navy);
-  outline-offset: 3px;
-  border-radius: 12px;
+@media (width < 768px) {
+  html {
+    scroll-padding-bottom: calc(var(--bar-h) + 20px);
+  }
+}
+
+@layer base {
+  :focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 3px;
+    border-radius: 12px;
+  }
+
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  dialog,
+  dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity 150ms var(--ease-calm),
+      translate 150ms var(--ease-calm),
+      overlay 150ms allow-discrete,
+      display 150ms allow-discrete;
+  }
+
+  dialog {
+    translate: 0 -8px;
+  }
+
+  dialog::backdrop {
+    background: rgb(27 50 96 / .3);
+  }
+
+  dialog[open],
+  dialog[open]::backdrop {
+    opacity: 1;
+    translate: 0;
+    transition-duration: 200ms;
+  }
+
+  @starting-style {
+    dialog[open],
+    dialog[open]::backdrop {
+      opacity: 0;
+    }
+
+    dialog[open] {
+      translate: 0 -8px;
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,107 @@
+---
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import logo from '../assets/brand/logo.svg';
+import { Icon } from './Icon.tsx';
+import { clinic } from '../data/clinic.ts';
+import { getDict, locales } from '../i18n/index.ts';
+import type { Locale } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const links = (['services', 'about', 'reviews', 'news', 'contact'] as const).map((id) => ({ id, label: t.nav[id] }));
+const round = 'inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-white text-navy inset-shadow-sand';
+---
+
+<header class="sticky top-0 z-40 bg-linen shadow-hair">
+  <div class="mx-auto flex min-h-16 max-w-wrap items-center gap-2.5 px-4.5 md:px-6 lg:min-h-23 lg:gap-5">
+    <a href={getRelativeLocaleUrl(locale)} class="shrink-0">
+      <img src={logo.src} width={logo.width} height={logo.height} alt={clinic.name} class="h-10 w-auto lg:h-15" />
+    </a>
+    <nav aria-label={t.nav.menu} class="mx-auto hidden lg:block">
+      <ul class="flex gap-1">
+        {
+          links.map(({ id, label }) => (
+            <li>
+              <a href={`#${id}`} class="block rounded-full px-2.5 py-2.5 leading-none font-bold text-navy transition-[background-color] duration-180 ease-calm hover:bg-sky xl:px-4">
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <nav aria-label={t.lang.label} class="ml-auto flex rounded-full bg-white p-0.5 inset-shadow-sand lg:ml-0">
+      {
+        locales.map((l) => (
+          <a
+            href={getRelativeLocaleUrl(l)}
+            hreflang={l}
+            lang={l}
+            aria-current={l === locale ? 'page' : undefined}
+            class:list={[
+              'inline-flex min-h-11 min-w-11 items-center justify-center rounded-full px-3 text-sm font-extrabold transition-[background-color] duration-180 ease-calm',
+              l === locale ? 'bg-sky text-navy' : 'text-ink hover:bg-sky',
+            ]}
+          >
+            <span aria-hidden="true">{l.toUpperCase()}</span>
+            <span class="sr-only">{t.lang[l]}</span>
+          </a>
+        ))
+      }
+    </nav>
+    <a
+      href={clinic.phone.tel}
+      aria-label={`${t.call.label}: ${clinic.phone.local}`}
+      class="hidden min-h-12 shrink-0 items-center gap-2.5 rounded-full bg-navy px-5 font-extrabold text-white tabular-nums transition-[background-color,scale] duration-180 ease-calm hover:bg-navy-hover active:scale-97 md:inline-flex"
+    >
+      <Icon name="phone" className="size-5 shrink-0" />
+      <span><span class="hidden xl:inline">{t.bar.call}: </span>{clinic.phone.local}</span>
+    </a>
+    <button type="button" aria-haspopup="dialog" aria-controls="menu" class:list={[round, 'lg:hidden']}>
+      <Icon name="menu" className="size-5" />
+      <span class="sr-only">{t.nav.menu}</span>
+    </button>
+  </div>
+  <dialog id="menu" aria-label={t.nav.menu} class="m-0 w-full max-w-none rounded-b-card-sm bg-white shadow-float">
+    <div class="flex min-h-16 items-center justify-between gap-2.5 px-4.5 md:px-6">
+      <img src={logo.src} width={logo.width} height={logo.height} alt="" class="h-10 w-auto" />
+      <form method="dialog">
+        <button class={round}>
+          <Icon name="x" className="size-5" />
+          <span class="sr-only">{t.nav.closeMenu}</span>
+        </button>
+      </form>
+    </div>
+    <ul class="p-2.5 pt-0">
+      {
+        links.map(({ id, label }, i) => (
+          <li>
+            <a href={`#${id}`} autofocus={i === 0} class="block rounded-full px-4.5 py-3.5 text-lg font-bold text-navy transition-[background-color] duration-180 ease-calm hover:bg-sky">
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </dialog>
+</header>
+
+<script>
+  const menu = document.getElementById('menu') as HTMLDialogElement;
+  document.querySelector('[aria-controls="menu"]')!.addEventListener('click', () => menu.showModal());
+  menu.addEventListener('click', (e) => {
+    if (e.target === menu || (e.target as Element).closest('a')) menu.close();
+  });
+
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a[hreflang]:not([aria-current])')) {
+    a.addEventListener('click', () => {
+      const line = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) + 8;
+      const sections = [...document.querySelectorAll('main section[id]')].filter((s) => s.getBoundingClientRect().top <= line);
+      a.hash = sections.at(-1)?.id ?? '';
+    });
+  }
+</script>

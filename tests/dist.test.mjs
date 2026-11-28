@@ -77,3 +77,22 @@ test('no hydrated islands and JS within 15 KB gzip', () => {
   };
   each((h, l) => { const gz = gzipOf(h); assert.ok(gz <= 15 * 1024, `${l} JS gzip ${gz} B`); });
 });
+test('language switch: links with base, hreflang, aria-current', () => {
+  const lang = (h) => tags(h, 'a').filter((t) => has(t, 'hreflang') && !attr(t, 'rel'));
+  const ro = lang(page.ro), ru = lang(page.ru);
+  assert.ok(ro.some((t) => attr(t, 'href') === '/optim-vet/ru/' && attr(t, 'hreflang') === 'ru'));
+  assert.ok(ro.some((t) => attr(t, 'hreflang') === 'ro' && attr(t, 'aria-current') === 'page'));
+  assert.ok(ru.some((t) => attr(t, 'href') === '/optim-vet/' && attr(t, 'hreflang') === 'ro'));
+  assert.ok(ru.some((t) => attr(t, 'hreflang') === 'ru' && attr(t, 'aria-current') === 'page'));
+});
+test('every tel: link is tel:+37378150263, at least header + bar + footer', () => each((h) => {
+  const tel = tags(h, 'a').map((t) => attr(t, 'href')).filter((u) => u?.startsWith('tel:'));
+  assert.ok(tel.length >= 3, `only ${tel.length}`);
+  tel.forEach((u) => assert.equal(u, 'tel:+37378150263'));
+}));
+test('menu dialog, mobile bar and footer legal line', () => each((h, l) => {
+  assert.match(h, /<dialog\b[^>]*id="menu"/);
+  assert.ok(tags(h, 'button').some((t) => attr(t, 'aria-controls') === 'menu'));
+  assert.ok(h.includes('© 2026 OPTIM-VET S.R.L.'));
+  assert.ok(h.includes(l === 'ro' ? 'Versiune demonstrativă' : 'Демонстрационная версия'));
+}));

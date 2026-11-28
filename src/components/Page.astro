@@ -1,5 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import MobileCallBar from './MobileCallBar.astro';
 import type { Locale } from '../i18n/index.ts';
 
 interface Props {
@@ -10,5 +13,8 @@ const { locale } = Astro.props;
 ---
 
 <Layout locale={locale}>
+  <Header locale={locale} />
   <main id="main"></main>
+  <Footer locale={locale} />
+  <MobileCallBar locale={locale} />
 </Layout>
