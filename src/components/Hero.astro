@@ -6,6 +6,7 @@ import { Icon } from './Icon.tsx';
 import { clinic } from '../data/clinic.ts';
 import { getDict } from '../i18n/index.ts';
 import type { Locale } from '../i18n/index.ts';
+import { formatRating } from '../lib/site.ts';
 
 interface Props {
   locale: Locale;
@@ -38,7 +39,7 @@ const chip = 'relative flex min-h-11 items-center gap-2 rounded-full bg-white py
         <li class={chip}>
           <Icon name="star" className="size-5 shrink-0 fill-honey stroke-none" />
           <a href={clinic.mapsPlaceUrl} target="_blank" rel="noopener" class="tabular-nums after:absolute after:inset-0 after:rounded-full">
-            {clinic.rating.value} · {clinic.rating.count} {h.ratingChip}
+            {formatRating(locale)} · {clinic.rating.count} {h.ratingChip}
             <span class="sr-only">({t.a11y.newTab})</span>
           </a>
         </li>

@@ -11,9 +11,13 @@ export function newsSource(permalink: string): 'Instagram' | 'Facebook' {
   throw new Error(`Unsupported news source: ${host}`);
 }
 
+const intlLocale = (locale: Locale) => (locale === 'ro' ? 'ro-MD' : 'ru-MD');
+
+export const formatRating = (locale: Locale) => clinic.rating.value.toLocaleString(intlLocale(locale));
+
 export function formatNewsDate(timestamp: string, locale: Locale): string {
   const date = new Date(timestamp.replace(/([+-]\d{2})(\d{2})$/, '$1:$2'));
-  return new Intl.DateTimeFormat(locale === 'ro' ? 'ro-MD' : 'ru-MD', {
+  return new Intl.DateTimeFormat(intlLocale(locale), {
     day: 'numeric',
     month: 'long',
     year: 'numeric',

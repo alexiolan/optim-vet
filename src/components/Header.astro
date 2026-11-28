@@ -26,7 +26,7 @@ const round = 'inline-flex size-12 shrink-0 items-center justify-center rounded-
         {
           links.map(({ id, label }) => (
             <li>
-              <a href={`#${id}`} class="block rounded-full px-2.5 py-2.5 leading-none font-bold text-navy transition-[background-color] duration-180 ease-calm hover:bg-sky xl:px-4">
+              <a href={`#${id}`} class="flex min-h-11 items-center rounded-full px-2.5 leading-none font-bold text-navy transition-[background-color] duration-180 ease-calm hover:bg-sky xl:px-4">
                 {label}
               </a>
             </li>
@@ -55,7 +55,6 @@ const round = 'inline-flex size-12 shrink-0 items-center justify-center rounded-
     </nav>
     <a
       href={clinic.phone.tel}
-      aria-label={`${t.call.label}: ${clinic.phone.local}`}
       class="hidden min-h-12 shrink-0 items-center gap-2.5 rounded-full bg-navy px-5 font-extrabold text-white tabular-nums transition-[background-color,scale] duration-180 ease-calm hover:bg-navy-hover active:scale-97 md:inline-flex"
     >
       <Icon name="phone" className="size-5 shrink-0" />
@@ -96,6 +95,7 @@ const round = 'inline-flex size-12 shrink-0 items-center justify-center rounded-
   menu.addEventListener('click', (e) => {
     if (e.target === menu || (e.target as Element).closest('a')) menu.close();
   });
+  matchMedia('(min-width: 1024px)').addEventListener('change', (e) => e.matches && menu.close());
 
   for (const a of document.querySelectorAll<HTMLAnchorElement>('a[hreflang]:not([aria-current])')) {
     a.addEventListener('click', () => {

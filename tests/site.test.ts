@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { mapsEmbedUrl, newsSource, formatNewsDate, veterinaryCareJsonLd } from '../src/lib/site.ts';
+import { mapsEmbedUrl, newsSource, formatNewsDate, formatRating, veterinaryCareJsonLd } from '../src/lib/site.ts';
 import { clinic } from '../src/data/clinic.ts';
 import { reviews, stories } from '../src/data/reviews.ts';
 
@@ -23,6 +23,10 @@ test('formatNewsDate uses Chisinau time and accepts Graph API offsets', () => {
   assert.equal(formatNewsDate('2026-11-23T10:00:00+0000', 'ro'), '23 noiembrie 2026');
   assert.equal(formatNewsDate('2026-11-23T10:00:00+0000', 'ru'), '23 ноября 2026');
   assert.equal(formatNewsDate('2026-11-22T23:30:00+0000', 'ro'), '23 noiembrie 2026');
+});
+test('formatRating uses a decimal comma in both locales', () => {
+  assert.equal(formatRating('ro'), '4,6');
+  assert.equal(formatRating('ru'), '4,6');
 });
 test('JSON-LD is VeterinaryCare built from clinic data, without aggregateRating', () => {
   const ld = veterinaryCareJsonLd({ url: 'https://x.test/', image: 'https://x.test/og.png' });

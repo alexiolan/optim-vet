@@ -30,7 +30,7 @@ test('canonical and hreflang are built from site + base', () => {
     assert.equal(attr(href(h, 'alternate', 'ru'), 'href'), SITE + 'ru/');
     assert.equal(attr(href(h, 'alternate', 'x-default'), 'href'), SITE);
   });
-  each((h, l) => assert.equal(attr(tags(h, 'meta').find((t) => attr(t, 'property') === 'og:image'), 'content'), `${SITE}og-${l}.png`));
+  each((h, l) => assert.equal(attr(tags(h, 'meta').find((t) => attr(t, 'property') === 'og:image'), 'content'), `${SITE}og-${l}.jpg`));
 });
 test('every root-relative URL carries the base', () => each((h) => {
   const urls = [...h.matchAll(/\s(?:href|src)="(\/[^"]*)"/g)].map((m) => m[1])
@@ -212,10 +212,46 @@ test('RU page shows the Russian address in contact and footer', () => {
 });
 
 const png = (p) => { const b = readFileSync(join(DIST, p)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+const jpeg = (p) => {
+  const b = readFileSync(join(DIST, p));
+  for (let i = 2; i < b.length; i += 2 + b.readUInt16BE(i + 2))
+    if (b[i + 1] === 0xc0 || b[i + 1] === 0xc2) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+};
 test('favicons and OG images exist at the right sizes', () => {
   assert.ok(existsSync(join(DIST, 'favicon.svg')));
   assert.deepEqual(png('favicon-32.png'), [32, 32]);
   assert.deepEqual(png('apple-touch-icon.png'), [180, 180]);
-  assert.deepEqual(png('og-ro.png'), [1200, 630]);
-  assert.deepEqual(png('og-ru.png'), [1200, 630]);
+  for (const l of ['ro', 'ru']) {
+    assert.deepEqual(jpeg(`og-${l}.jpg`), [1200, 630]);
+    assert.ok(readFileSync(join(DIST, `og-${l}.jpg`)).length <= 150 * 1024, `og-${l}.jpg too heavy`);
+  }
+  assert.ok(!files('.png').some((f) => /og-/.test(f)));
 });
+
+const text = (html) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+test('rating uses a decimal comma in hero and reviews', () => each((h) => {
+  const hero = h.match(/<section\b[^>]*aria-labelledby="hero-title"[\s\S]*?<\/section>/)[0];
+  for (const s of [text(hero), text(section(h, 'reviews'))]) {
+    assert.ok(s.includes('4,6'));
+    assert.ok(!s.includes('4.6'));
+  }
+}));
+test('tel: links with an aria-label start it with their visible text', () => each((h) => {
+  for (const a of h.match(/<a\b[^>]*href="tel:[^"]*"[^>]*>[\s\S]*?<\/a>/g)) {
+    const label = attr(a.match(/<a\b[^>]*>/)[0], 'aria-label');
+    if (label) assert.ok(label.startsWith(text(a).trim()), `"${label}" vs "${text(a).trim()}"`);
+  }
+}));
+test('desktop nav links are at least 44px tall', () => each((h) => {
+  const nav = h.match(/<header\b[\s\S]*?<nav\b[\s\S]*?<\/nav>/)[0];
+  const links = tags(nav, 'a').filter((t) => attr(t, 'href').startsWith('#'));
+  assert.equal(links.length, 5);
+  links.forEach((t) => assert.match(attr(t, 'class'), /\bmin-h-11\b/));
+}));
+test('menu closes at lg; review buttons use aria-disabled, never disabled', () => each((h) => {
+  const js = [...h.matchAll(/<script type="module">([\s\S]*?)<\/script>/g)].map((m) => m[1]).join('\n');
+  assert.match(js, /matchMedia\(`\(min-width: 1024px\)`\)/);
+  assert.match(js, /aria-disabled/);
+  assert.doesNotMatch(js, /\.disabled\s*=/);
+  tags(section(h, 'reviews'), 'button').forEach((b) => assert.doesNotMatch(attr(b, 'class'), /(^|\s)disabled:/));
+}));

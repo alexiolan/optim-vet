@@ -65,7 +65,7 @@ export const ro = {
     track: 'Recenzii ale clienților',
     prev: 'Recenzia anterioară',
     next: 'Recenzia următoare',
-    ratingLine: (value: number, count: number) => `${value} din ${count} de recenzii pe Google`,
+    ratingLine: (value: string, count: number) => `${value} din ${count} de recenzii pe Google`,
     all: 'Toate recenziile pe Google',
     source: 'Recenzie pe Google',
     translatedFrom: 'traducere din rusă',
