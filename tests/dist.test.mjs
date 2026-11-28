@@ -185,3 +185,28 @@ test('#news: 3–6 cards, label matches link host, new tab, RU translation note'
   }
   assert.ok(tags(section(h, 'news'), 'a').some((t) => attr(t, 'href') === 'https://www.instagram.com/clinica_veterinara_optimvet/'));
 }));
+
+test('#contact: actionable details come before the map iframe', () => each((h) => {
+  const s = section(h, 'contact').replace(/&amp;/g, '&');
+  const at = (re) => s.search(re);
+  const iframe = at(/<iframe\b/);
+  assert.ok(iframe > 0);
+  for (const re of [/href="tel:\+37378150263"/, /href="mailto:optimvet@yahoo\.com"/, /href="https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=47\.0538665,28\.8914815"/, /href="https:\/\/www\.google\.com\/maps\?cid=6931025681988965398"/, /<address\b/, /<table\b/])
+    assert.ok(at(re) > -1 && at(re) < iframe, String(re));
+}));
+test('map iframe: lazy, titled, locale hl', () => each((h, l) => {
+  const f = tags(section(h, 'contact'), 'iframe')[0];
+  assert.equal(attr(f, 'loading'), 'lazy');
+  assert.ok(attr(f, 'title').length > 10);
+  assert.match(attr(f, 'src').replace(/&amp;/g, '&'), new RegExp(`output=embed&hl=${l}$`));
+}));
+test('section ids identical and ordered in both locales', () => each((h) => {
+  const ids = [...h.matchAll(/<section\b[^>]*\sid="([^"]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(ids, ['services', 'about', 'reviews', 'gallery', 'news', 'contact']);
+}));
+test('RU page shows the Russian address in contact and footer', () => {
+  const ru = page.ru;
+  assert.ok(section(ru, 'contact').includes('Чеканы'));
+  assert.match(ru.match(/<footer[\s\S]*<\/footer>/)[0], /Мирча чел Бэтрын 34\/6, Чеканы, Кишинёв/);
+  assert.ok(!/<p lang="ro"/.test(ru.match(/<footer[\s\S]*<\/footer>/)[0]));
+});

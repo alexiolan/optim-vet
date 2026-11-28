@@ -1,0 +1,80 @@
+---
+import { Hours } from './Hours.tsx';
+import { Icon } from './Icon.tsx';
+import { clinic } from '../data/clinic.ts';
+import { getDict } from '../i18n/index.ts';
+import type { Locale } from '../i18n/index.ts';
+import { mapsEmbedUrl } from '../lib/site.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const c = t.contact;
+const btn = 'inline-flex min-h-14 flex-1 basis-[150px] items-center justify-center gap-2 rounded-full px-3.5 text-[1.0625rem] font-extrabold whitespace-nowrap transition-[background-color,scale] duration-180 ease-calm active:scale-97 md:flex-none md:px-6.5';
+const label = 'font-extrabold text-navy';
+const link = 'font-bold text-link underline underline-offset-3';
+---
+
+<section id="contact" aria-labelledby="contact-title" class="mx-2 mb-18 rounded-slab-sm bg-sand pt-14 pb-15 md:mx-4 md:rounded-slab md:pt-18 md:pb-20">
+  <div class="mx-auto max-w-wrap px-4.5 md:px-6">
+    <div class="reveal mb-7 md:mb-9">
+      <h2 id="contact-title" class="text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.1] font-extrabold tracking-[-0.01em] text-navy">{c.title}</h2>
+      <p class="mt-3.5 max-w-[46ch] text-lg">{c.lead}</p>
+    </div>
+    <div class="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
+      <div class="rounded-card bg-white p-7">
+        <address class="not-italic">
+          <p class={label}>{c.address}</p>
+          <p>{c.addressValue}</p>
+        </address>
+        <div class="mt-5">
+          <Hours locale={locale} variant="table" />
+        </div>
+        <dl class="mt-5 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5">
+          <dt class={label}>{c.phone}</dt>
+          <dd><a href={clinic.phone.tel} class={`${link} tabular-nums`}>{clinic.phone.intl}</a></dd>
+          <dt class={label}>{c.email}</dt>
+          <dd><a href={`mailto:${clinic.email}`} class={link}>{clinic.email}</a></dd>
+          <dt class={label}>{c.social}</dt>
+          <dd>
+            <a href={clinic.instagram} target="_blank" rel="noopener" class={link}>Instagram<span class="sr-only"> ({t.a11y.newTab})</span></a>{' · '}<a href={clinic.facebook} target="_blank" rel="noopener" class={link}>Facebook<span class="sr-only"> ({t.a11y.newTab})</span></a>
+          </dd>
+        </dl>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href={clinic.phone.tel} class:list={[btn, 'bg-navy text-white hover:bg-navy-hover']}>
+            <Icon name="phone" className="size-5 shrink-0" />
+            {t.hero.call}
+          </a>
+          <a href={clinic.directionsUrl} target="_blank" rel="noopener" class:list={[btn, 'bg-sky text-navy hover:bg-sky-hover']}>
+            <Icon name="route" className="size-5 shrink-0" />
+            {t.hero.route}
+            <span class="sr-only">({t.a11y.newTab})</span>
+          </a>
+        </div>
+        <p class="mt-4">
+          <a href={clinic.mapsPlaceUrl} target="_blank" rel="noopener" class={link}>{c.openMaps}<span class="sr-only"> ({t.a11y.newTab})</span></a>
+        </p>
+      </div>
+      <div class="relative aspect-[4/3] overflow-hidden rounded-card bg-sky md:aspect-video lg:aspect-auto lg:min-h-[420px]">
+        <iframe
+          src={mapsEmbedUrl(locale)}
+          title={c.mapTitle}
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          class="absolute inset-0 size-full border-0"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const d = new Intl.DateTimeFormat('en-US', { weekday: 'short', timeZone: 'Europe/Chisinau' }).format();
+  const r = document.querySelector(`#contact tr[data-hours=${d == 'Sat' || d == 'Sun' ? 'weekend' : 'weekdays'}]`);
+  if (r) {
+    r.setAttribute('data-today', '');
+    r.querySelector('[data-today-pill]')?.removeAttribute('hidden');
+  }
+</script>

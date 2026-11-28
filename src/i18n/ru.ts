@@ -88,6 +88,17 @@ export const ru: Dict = {
     translated: '(перевод)',
     follow: 'Мы в Instagram',
   },
+  contact: {
+    title: 'Контакты',
+    lead: 'Мы в Чеканах, а можно просто позвонить. График работы ниже.',
+    address: 'Адрес',
+    addressValue: 'бул. Мирча чел Бэтрын 34/6, Чеканы, Кишинёв',
+    phone: 'Телефон',
+    email: 'Эл. почта',
+    social: 'Мы также в',
+    openMaps: 'Открыть в Google Maps',
+    mapTitle: 'Карта: Optim-Vet, бул. Мирча чел Бэтрын 34/6, Кишинёв',
+  },
   footer: {
     address: 'Как нас найти',
     hours: 'Часы работы',

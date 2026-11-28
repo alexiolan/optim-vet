@@ -1,3 +1,4 @@
+import { clinic } from '../data/clinic.ts';
 import type { IconName } from '../components/Icon.tsx';
 
 export const ro = {
@@ -86,6 +87,17 @@ export const ro = {
     viewOn: 'Vezi pe',
     translated: '',
     follow: 'Urmărește-ne pe Instagram',
+  },
+  contact: {
+    title: 'Contact',
+    lead: 'Ne găsești în Ciocana, sau ne suni direct. Programul e mai jos.',
+    address: 'Adresa',
+    addressValue: `${clinic.address.street}, ${clinic.address.district}, ${clinic.address.city}`,
+    phone: 'Telefon',
+    email: 'E-mail',
+    social: 'Ne găsești și pe',
+    openMaps: 'Deschide în Google Maps',
+    mapTitle: 'Harta: Optim-Vet, Bd. Mircea cel Bătrân 34/6, Chișinău',
   },
   footer: {
     address: 'Ne găsești',
