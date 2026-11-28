@@ -104,7 +104,7 @@ test('menu dialog, mobile bar and footer legal line', () => each((h, l) => {
   assert.match(h, /<dialog\b[^>]*id="menu"/);
   assert.ok(tags(h, 'button').some((t) => attr(t, 'aria-controls') === 'menu'));
   assert.ok(h.includes('© 2026 OPTIM-VET S.R.L.'));
-  assert.equal(h.includes(l === 'ro' ? 'Versiune demonstrativă' : 'Демонстрационная версия'), DEMO);
+  assert.equal(h.includes(l === 'ro' ? 'Versiune demonstrativă' : 'демонстрационная версия'), DEMO);
 }));
 test('one h1 with the hero headline per locale', () => {
   for (const [l, title] of [['ro', 'Aceeași grijă pentru fiecare animal, de acasă sau de pe stradă.'], ['ru', 'Одинаковая забота о каждом животном — из дома или с улицы.']]) {
@@ -217,7 +217,7 @@ test('section ids identical and ordered in both locales', () => each((h) => {
 test('RU page shows the Russian address in contact and footer', () => {
   const ru = page.ru;
   assert.ok(section(ru, 'contact').includes('Чеканы'));
-  assert.match(ru.match(/<footer[\s\S]*<\/footer>/)[0], /Мирча чел Бэтрын 34\/6, Чеканы, Кишинёв/);
+  assert.match(ru.match(/<footer[\s\S]*<\/footer>/)[0], /Мирча чел Бэтрын, 34\/6, Чеканы, Кишинёв/);
   assert.ok(!/<p lang="ro"/.test(ru.match(/<footer[\s\S]*<\/footer>/)[0]));
 });
 

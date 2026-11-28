@@ -3,9 +3,9 @@ import type { IconName } from '../components/Icon.tsx';
 
 export const ro = {
   meta: {
-    title: 'Optim-Vet: clinică veterinară în Ciocana, Chișinău',
+    title: 'Optim-Vet: clinică veterinară la Ciocana, Chișinău',
     description:
-      'Clinică veterinară pe Bd. Mircea cel Bătrân 34/6, în Ciocana, Chișinău. Deschis în fiecare zi. Sună și programează-te.',
+      'Clinică veterinară pe Bd. Mircea cel Bătrân 34/6, la Ciocana, Chișinău. Deschis în fiecare zi. Sună și programează-te.',
     ogLocale: 'ro_MD',
   },
   skip: 'Sari la conținut',
@@ -24,14 +24,14 @@ export const ro = {
   call: { label: 'Sună la clinică' },
   hours: {
     title: 'Deschis în fiecare zi',
-    weekdays: 'Luni–Vineri',
-    weekend: 'Sâmbătă–Duminică',
+    weekdays: 'Luni–vineri',
+    weekend: 'Sâmbătă–duminică',
     today: 'azi',
     caption: 'Programul clinicii',
   },
   hero: {
     title: 'Aceeași grijă pentru fiecare animal, de acasă sau de pe stradă.',
-    lead: 'La Optim-Vet, în Ciocana, câinii și pisicile de acasă și maidanezii aduși de pe stradă primesc aceeași atenție, de la primul consult până la recuperare.',
+    lead: 'La Optim-Vet din Ciocana, câinii și pisicile de acasă și maidanezii aduși de pe stradă primesc aceeași atenție, de la primul consult până la recuperare.',
     call: 'Sună acum',
     route: 'Cum ajungi',
     ratingChip: 'de recenzii Google',
@@ -55,7 +55,7 @@ export const ro = {
   },
   about: {
     title: 'Despre clinică',
-    lead: 'Ne ocupăm și de cazurile grele: într-o recenzie, o stăpână povestește cum câinele ei a fost salvat aici după ce în altă parte i se recomandase eutanasierea. Maidanezii aduși de pe stradă și animalele de acasă primesc aceeași atitudine.',
+    lead: 'Ne ocupăm și de cazurile grele: într-o recenzie, o stăpână povestește cum câinele ei a fost salvat aici după ce în altă parte i se recomandase eutanasierea. Avem aceeași atitudine față de maidanezii aduși de pe stradă și față de animalele de acasă.',
     founder: 'Clinica a fost întemeiată de Vladislav Pușnei, medic veterinar și chirurg.',
     storiesTitle: 'Povești din recenzii',
     press: { title: 'Despre noi se vorbește', newsmaker: 'Reportaj NewsMaker pe YouTube', aufpet: 'Podcast AufPet pe YouTube' },
@@ -90,7 +90,7 @@ export const ro = {
   },
   contact: {
     title: 'Contact',
-    lead: 'Ne găsești în Ciocana, sau ne suni direct. Programul e mai jos.',
+    lead: 'Ne găsești la Ciocana sau ne suni direct. Programul e mai jos.',
     address: 'Adresa',
     addressValue: `${clinic.address.street}, ${clinic.address.district}, ${clinic.address.city}`,
     phone: 'Telefon',

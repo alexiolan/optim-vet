@@ -42,7 +42,7 @@ export const gallery: {
     image: catsSleeping,
     alt: {
       ro: 'Pisici tărcate dormind ghemuite într-un culcuș pufos gri',
-      ru: 'Полосатые кошки спят, свернувшись в пушистой серой лежанке',
+      ru: 'Полосатые кошки спят, свернувшись клубком в пушистой серой лежанке',
     },
   },
   {
