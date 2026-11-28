@@ -124,3 +124,10 @@ test('CSS never hides content outside keyframes, @starting-style and closed dial
     for (const [, sel, body] of strip(readFileSync(f, 'utf8')).matchAll(/([^{}]+)\{([^{}]*)\}/g))
       if (/opacity:\s*0(?![.\d])/.test(body)) assert.match(sel, /dialog/, `${sel.trim()} in ${f}`);
 });
+test('price CTA and also line keep a single space after the colon', () => {
+  const text = (h) => section(h, 'services').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+  assert.ok(text(page.ro).includes('Află costul: 0781 50 263'));
+  assert.ok(text(page.ru).includes('Узнать стоимость: 0781 50 263'));
+  assert.ok(text(page.ro).includes('Și după operație: staționar'));
+  assert.ok(text(page.ru).includes('И после операции: стационар'));
+});

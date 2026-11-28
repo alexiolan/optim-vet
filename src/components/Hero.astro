@@ -56,11 +56,11 @@ const chip = 'relative flex min-h-11 items-center gap-2 rounded-full bg-white py
       <Image
         src={photo}
         widths={[480, 800, 1040, 1600]}
-        sizes="(min-width: 1024px) 520px, 100vw"
+        sizes="(min-width: 768px) 520px, 100vw"
         loading="eager"
         fetchpriority="high"
         alt={h.photoAlt}
-        class="settle aspect-square w-full rounded-slab-sm object-[50%_30%] md:aspect-4/5 md:rounded-photo md:object-center md:shadow-photo"
+        class="settle aspect-square w-full object-cover rounded-slab-sm object-[50%_30%] md:aspect-4/5 md:rounded-photo md:object-center md:shadow-photo"
       />
       <div class="rise relative mx-3.5 -mt-7 rounded-panel bg-white px-5.5 py-4.5 text-[0.9375rem] leading-[1.55] shadow-card lg:absolute lg:bottom-0 lg:-left-12 lg:mx-0 lg:mt-0 lg:w-[64%] [&_svg]:text-blue" style="--i:4">
         <Hours locale={locale} variant="card" />
