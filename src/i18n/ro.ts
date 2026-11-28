@@ -54,7 +54,7 @@ export const ro = {
   },
   about: {
     title: 'Despre clinică',
-    lead: 'Preluăm și cazurile în care alte clinici au propus eutanasierea. Maidanezii aduși de pe stradă și animalele de acasă primesc aceeași atitudine.',
+    lead: 'Ne ocupăm și de cazurile grele: în recenzii, stăpânii povestesc despre animale salvate aici după ce în altă parte li se recomandase eutanasierea. Maidanezii aduși de pe stradă și animalele de acasă primesc aceeași atitudine.',
     founder: 'Clinica a fost întemeiată de Vladislav Pușnei, medic veterinar și chirurg.',
     storiesTitle: 'Povești din recenzii',
     press: { title: 'Despre noi se vorbește', newsmaker: 'Reportaj NewsMaker pe YouTube', aufpet: 'Podcast AufPet pe YouTube' },
