@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 const DIST = 'dist';
@@ -53,13 +53,27 @@ test('font preloads per locale', () => {
 });
 test('no hydrated islands and JS within 15 KB gzip', () => {
   each((h) => assert.ok(!h.includes('<astro-island')));
-  const shipped = new Set();
-  const inline = [];
-  each((h) => {
-    for (const m of h.matchAll(/\s(?:src|href)="[^"]*?(\/_astro\/[^"]+\.js)"/g)) shipped.add(join(DIST, m[1]));
-    for (const m of h.matchAll(/<script(?![^>]*\ssrc=)(?![^>]*ld\+json)[^>]*>([\s\S]*?)<\/script>/g)) inline.push(m[1]);
-  });
-  const gz = [...shipped].reduce((n, f) => n + gzipSync(readFileSync(f)).length, 0)
-    + inline.reduce((n, c) => n + gzipSync(c).length, 0);
-  assert.ok(gz <= 15 * 1024, `JS gzip ${gz} B`);
+  const IMPORT = /(?:\bfrom\s*|\bimport\s*\(?\s*)["']([^"']+\.js)["']/g;
+  const gzipOf = (h) => {
+    const seen = new Set();
+    let total = 0;
+    const walk = (code, dir) => {
+      total += gzipSync(code).length;
+      for (const [, spec] of code.matchAll(IMPORT)) {
+        const file = spec.startsWith('/optim-vet/') ? join(DIST, spec.slice('/optim-vet/'.length)) : join(dir, spec);
+        if (seen.has(file)) continue;
+        seen.add(file);
+        walk(readFileSync(file, 'utf8'), dirname(file));
+      }
+    };
+    for (const m of h.matchAll(/\s(?:src|href)="[^"]*?(\/_astro\/[^"]+\.js)"/g)) {
+      const file = join(DIST, m[1]);
+      if (seen.has(file)) continue;
+      seen.add(file);
+      walk(readFileSync(file, 'utf8'), dirname(file));
+    }
+    for (const m of h.matchAll(/<script(?![^>]*\ssrc=)(?![^>]*ld\+json)[^>]*>([\s\S]*?)<\/script>/g)) walk(m[1], DIST);
+    return total;
+  };
+  each((h, l) => { const gz = gzipOf(h); assert.ok(gz <= 15 * 1024, `${l} JS gzip ${gz} B`); });
 });
