@@ -125,3 +125,49 @@ html {
     transition: none !important;
   }
 }
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@keyframes settle {
+  from {
+    scale: 1.02;
+  }
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+}
+
+.rise {
+  animation: rise 600ms var(--ease-calm) both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+}
+
+.settle {
+  animation: settle 700ms var(--ease-calm) both;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+    }
+  }
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 10%) entry calc(60% + var(--i, 0) * 10%);
+    }
+  }
+}

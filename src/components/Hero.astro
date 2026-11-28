@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import photo from '../assets/hero/vet-with-cat.jpg';
+import { Hours } from './Hours.tsx';
+import { Icon } from './Icon.tsx';
+import { clinic } from '../data/clinic.ts';
+import { getDict } from '../i18n/index.ts';
+import type { Locale } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const h = t.hero;
+const btn = 'inline-flex min-h-14 flex-1 basis-[150px] items-center justify-center gap-2 rounded-full px-3.5 text-[1.0625rem] font-extrabold whitespace-nowrap transition-[background-color,scale] duration-180 ease-calm active:scale-97 md:flex-none md:gap-2.5 md:px-6.5';
+const chip = 'relative flex min-h-11 items-center gap-2 rounded-full bg-white py-2.25 pr-4 pl-3 text-[0.9375rem] font-bold text-navy shadow-hair';
+---
+
+<section aria-labelledby="hero-title" class="pt-4 pb-16 lg:pt-8 lg:pb-18">
+  <div class="mx-auto grid max-w-wrap items-center gap-7 px-4.5 md:px-6 lg:grid-cols-[minmax(0,.82fr)_minmax(0,1.18fr)] lg:gap-8">
+    <div>
+      <h1 id="hero-title" class="rise max-w-[15ch] text-[clamp(2.4rem,4vw,3.5rem)] leading-[1.08] font-extrabold tracking-[-0.015em] text-navy" style="--i:0">{h.title}</h1>
+      <p class="rise mt-6 max-w-[46ch] text-[1.09375rem] leading-[1.6] md:text-[1.1875rem]" style="--i:1">{h.lead}</p>
+      <div class="rise mt-9 flex flex-wrap gap-3" style="--i:2">
+        <a href={clinic.phone.tel} class:list={[btn, 'bg-navy text-white hover:bg-navy-hover']}>
+          <Icon name="phone" className="size-5 shrink-0" />
+          {h.call}
+        </a>
+        <a href={clinic.directionsUrl} target="_blank" rel="noopener" class:list={[btn, 'bg-sky text-navy hover:bg-sky-hover']}>
+          <Icon name="map-pin" className="size-5 shrink-0" />
+          {h.route}
+          <span class="sr-only">({t.a11y.newTab})</span>
+        </a>
+      </div>
+      <ul class="rise mt-6.5 flex flex-wrap gap-2.5 md:mt-9" style="--i:3">
+        <li class={chip}>
+          <Icon name="star" className="size-5 shrink-0 fill-honey stroke-none" />
+          <a href={clinic.mapsPlaceUrl} target="_blank" rel="noopener" class="tabular-nums after:absolute after:inset-0 after:rounded-full">
+            {clinic.rating.value} · {clinic.rating.count} {h.ratingChip}
+            <span class="sr-only">({t.a11y.newTab})</span>
+          </a>
+        </li>
+        <li class={chip}>
+          <Icon name="scan" className="size-5 shrink-0 text-blue" />
+          {h.ctChip}
+        </li>
+        <li class={chip}>
+          <Icon name="clock" className="size-5 shrink-0 text-blue" />
+          <span class="tabular-nums">{h.hoursChip} {clinic.hours[0].open}</span>
+        </li>
+      </ul>
+    </div>
+    <div class="relative mx-auto w-full md:max-w-[520px] lg:mr-0 lg:ml-auto lg:pb-14">
+      <Image
+        src={photo}
+        widths={[480, 800, 1040, 1600]}
+        sizes="(min-width: 1024px) 520px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        alt={h.photoAlt}
+        class="settle aspect-square w-full rounded-slab-sm object-[50%_30%] md:aspect-4/5 md:rounded-photo md:object-center md:shadow-photo"
+      />
+      <div class="rise relative mx-3.5 -mt-7 rounded-panel bg-white px-5.5 py-4.5 text-[0.9375rem] leading-[1.55] shadow-card lg:absolute lg:bottom-0 lg:-left-12 lg:mx-0 lg:mt-0 lg:w-[64%] [&_svg]:text-blue" style="--i:4">
+        <Hours locale={locale} variant="card" />
+      </div>
+    </div>
+  </div>
+</section>

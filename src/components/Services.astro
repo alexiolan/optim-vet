@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import pet from '../assets/services/ginger-cat.jpg';
+import { Icon } from './Icon.tsx';
+import { ServiceCard } from './ServiceCard.tsx';
+import { clinic } from '../data/clinic.ts';
+import { getDict } from '../i18n/index.ts';
+import type { Locale } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const t = getDict(Astro.props.locale).services;
+---
+
+<section id="services" aria-labelledby="services-title" class="mx-2 rounded-slab-sm bg-sand pt-14 pb-15 md:mx-4 md:rounded-slab md:pt-18 md:pb-20">
+  <div class="mx-auto max-w-wrap px-4.5 md:px-6">
+    <div class="reveal mb-7 flex items-start justify-between gap-4 md:mb-9 md:items-center md:gap-10">
+      <div>
+        <h2 id="services-title" class="text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.1] font-extrabold tracking-[-0.01em] text-navy">{t.title}</h2>
+        <p class="mt-3.5 max-w-[46ch] text-lg">{t.lead}</p>
+      </div>
+      <Image
+        src={pet}
+        width={300}
+        height={300}
+        alt=""
+        class="size-21 shrink-0 rounded-[58%_42%_50%_50%/52%_50%_50%_48%] object-[40%_30%] ring-5 ring-linen md:size-37.5 md:ring-8"
+      />
+    </div>
+    <ul class="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
+      {
+        t.items.map((item, i) => (
+          <li class="reveal" style={`--i:${i % 3}`}>
+            <ServiceCard {...item} />
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-8 text-[1.0625rem] md:text-center">
+      <strong class="font-extrabold text-navy">{t.also.label}</strong>{' '}
+      {t.also.text}
+    </p>
+    <div class="mt-8 md:flex md:justify-center">
+      <a
+        href={clinic.phone.tel}
+        class="inline-flex min-h-14 w-full items-center justify-center gap-2.5 rounded-full bg-sky px-5 md:px-6.5 text-[1.0625rem] font-extrabold text-navy tabular-nums transition-[background-color,scale] duration-180 ease-calm hover:bg-sky-hover active:scale-97 md:w-auto"
+      >
+        <Icon name="phone" className="size-5 shrink-0" />
+        {t.priceCta}{' '}
+        <span class="whitespace-nowrap">{clinic.phone.local}</span>
+      </a>
+    </div>
+  </div>
+</section>

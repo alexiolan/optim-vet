@@ -96,3 +96,31 @@ test('menu dialog, mobile bar and footer legal line', () => each((h, l) => {
   assert.ok(h.includes('© 2026 OPTIM-VET S.R.L.'));
   assert.ok(h.includes(l === 'ro' ? 'Versiune demonstrativă' : 'Демонстрационная версия'));
 }));
+test('one h1 with the hero headline per locale', () => {
+  for (const [l, title] of [['ro', 'Aceeași grijă pentru fiecare animal, de acasă sau de pe stradă.'], ['ru', 'Одинаковая забота о каждом животном — из дома или с улицы.']]) {
+    const h1 = page[l].match(/<h1\b[\s\S]*?<\/h1>/g);
+    assert.equal(h1.length, 1);
+    assert.equal(h1[0].replace(/<[^>]+>/g, '').trim(), title);
+  }
+});
+test('hero image is the only eager high-priority image', () => each((h) => {
+  const imgs = tags(h, 'img');
+  assert.equal(imgs.filter((t) => attr(t, 'fetchpriority') === 'high').length, 1);
+  imgs.filter((t) => attr(t, 'fetchpriority') !== 'high' && !/logo/.test(attr(t, 'src'))).forEach((t) => assert.equal(attr(t, 'loading'), 'lazy', attr(t, 'src')));
+}));
+test('every img has an alt attribute', () => each((h) => tags(h, 'img').forEach((t) => assert.ok(has(t, 'alt'), t))));
+test('#services: 6 cards and a tel price CTA', () => each((h) => {
+  const s = section(h, 'services');
+  assert.equal((s.match(/<h3\b/g) ?? []).length, 6);
+  assert.ok(tags(s, 'a').some((t) => attr(t, 'href') === 'tel:+37378150263'));
+}));
+test('CSS never hides content outside keyframes, @starting-style and closed dialogs', () => {
+  const strip = (css) => { let out = '', i = 0;
+    while (i < css.length) { const m = css.slice(i).match(/@(?:-webkit-)?(?:keyframes|starting-style)\b[^{]*\{/);
+      if (!m) { out += css.slice(i); break; } out += css.slice(i, i + m.index); let j = i + m.index + m[0].length, d = 1;
+      while (d && j < css.length) { if (css[j] === '{') d++; else if (css[j] === '}') d--; j++; } i = j; }
+    return out; };
+  for (const f of files('.css'))
+    for (const [, sel, body] of strip(readFileSync(f, 'utf8')).matchAll(/([^{}]+)\{([^{}]*)\}/g))
+      if (/opacity:\s*0(?![.\d])/.test(body)) assert.match(sel, /dialog/, `${sel.trim()} in ${f}`);
+});
