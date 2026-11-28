@@ -210,3 +210,12 @@ test('RU page shows the Russian address in contact and footer', () => {
   assert.match(ru.match(/<footer[\s\S]*<\/footer>/)[0], /Мирча чел Бэтрын 34\/6, Чеканы, Кишинёв/);
   assert.ok(!/<p lang="ro"/.test(ru.match(/<footer[\s\S]*<\/footer>/)[0]));
 });
+
+const png = (p) => { const b = readFileSync(join(DIST, p)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
+test('favicons and OG images exist at the right sizes', () => {
+  assert.ok(existsSync(join(DIST, 'favicon.svg')));
+  assert.deepEqual(png('favicon-32.png'), [32, 32]);
+  assert.deepEqual(png('apple-touch-icon.png'), [180, 180]);
+  assert.deepEqual(png('og-ro.png'), [1200, 630]);
+  assert.deepEqual(png('og-ru.png'), [1200, 630]);
+});
