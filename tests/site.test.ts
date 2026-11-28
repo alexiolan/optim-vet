@@ -62,3 +62,12 @@ test('quotes are verbatim from research (cuts only as [...])', { skip: !existsSy
     for (const frag of q.text.split('[...]').map(norm).filter((f) => f.length >= 12))
       assert.ok(src.includes(frag), `not in research: "${frag}"`);
 });
+
+const POSTS = '../research/news/posts.json';
+test('news captions are verbatim from collected posts', { skip: !existsSync(POSTS) }, () => {
+  const src = (JSON.parse(readFileSync(POSTS, 'utf8')) as { caption: string }[]).map((p) => norm(p.caption)).join(' ');
+  for (const f of readdirSync('src/content/news')) {
+    const { caption } = JSON.parse(readFileSync(join('src/content/news', f), 'utf8'));
+    for (const frag of caption.split('[...]').map(norm).filter((x: string) => x.length >= 12)) assert.ok(src.includes(frag), frag);
+  }
+});

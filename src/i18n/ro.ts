@@ -79,6 +79,14 @@ export const ro = {
     close: 'Închide',
     enlarge: 'mărește',
   },
+  news: {
+    title: 'Noutăți',
+    lead: 'Ce se mai întâmplă la clinică, din postările noastre recente.',
+    track: 'Noutăți din postările clinicii',
+    viewOn: 'Vezi pe',
+    translated: '',
+    follow: 'Urmărește-ne pe Instagram',
+  },
   footer: {
     address: 'Ne găsești',
     hours: 'Program',

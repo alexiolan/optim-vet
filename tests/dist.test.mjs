@@ -170,3 +170,18 @@ test('lightbox dialog: close form, counter, controls', () => each((h) => {
   assert.match(d[0], /aria-live="polite"/);
   assert.ok(tags(d[0], 'img').every((t) => attr(t, 'loading') === 'lazy'));
 }));
+
+test('#news: 3–6 cards, label matches link host, new tab, RU translation note', () => each((h, l) => {
+  const cards = section(h, 'news').match(/<article\b[\s\S]*?<\/article>/g) ?? [];
+  assert.ok(cards.length >= 3 && cards.length <= 6, `${cards.length}`);
+  for (const c of cards) {
+    const a = tags(c, 'a'); assert.equal(a.length, 1);
+    const host = new URL(attr(a[0], 'href')).hostname;
+    const label = /instagram\.com$/.test(host) ? 'Instagram' : /facebook\.com$/.test(host) ? 'Facebook' : assert.fail(host);
+    assert.ok(c.replace(/<[^>]+>/g, ' ').includes(label));
+    assert.equal(attr(a[0], 'target'), '_blank'); assert.match(attr(a[0], 'rel'), /noopener/);
+    assert.match(c, /<time\b[^>]*datetime="/);
+    if (l === 'ru') assert.ok(c.includes('(перевод)'));
+  }
+  assert.ok(tags(section(h, 'news'), 'a').some((t) => attr(t, 'href') === 'https://www.instagram.com/clinica_veterinara_optimvet/'));
+}));

@@ -80,6 +80,14 @@ export const ru: Dict = {
     close: 'Закрыть',
     enlarge: 'увеличить',
   },
+  news: {
+    title: 'Новости',
+    lead: 'Что нового в клинике, по нашим недавним публикациям.',
+    track: 'Новости из публикаций клиники',
+    viewOn: 'Смотреть в',
+    translated: '(перевод)',
+    follow: 'Мы в Instagram',
+  },
   footer: {
     address: 'Как нас найти',
     hours: 'Часы работы',
