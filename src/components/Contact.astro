@@ -43,7 +43,7 @@ const link = 'font-bold text-link underline underline-offset-3';
             <a href={clinic.instagram} target="_blank" rel="noopener" class={link}>Instagram<span class="sr-only"> ({t.a11y.newTab})</span></a>{' · '}<a href={clinic.facebook} target="_blank" rel="noopener" class={link}>Facebook<span class="sr-only"> ({t.a11y.newTab})</span></a>
           </dd>
         </dl>
-        <div class="mt-7 flex flex-wrap gap-3">
+        <div data-cta class="mt-7 flex flex-wrap gap-3">
           <a href={clinic.phone.tel} class:list={[btn, 'bg-navy text-white hover:bg-navy-hover']}>
             <Icon name="phone" className="size-5 shrink-0" />
             {t.hero.call}

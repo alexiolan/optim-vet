@@ -13,8 +13,9 @@ const btn = 'inline-flex min-h-13 items-center justify-center gap-2.5 rounded-fu
 ---
 
 <nav
+  id="call-bar"
   aria-label={t.bar.label}
-  class="fixed inset-x-2.5 bottom-[calc(10px+env(safe-area-inset-bottom))] z-30 grid grid-cols-2 gap-2.5 rounded-full bg-white p-2 shadow-float md:hidden"
+  class="fixed inset-x-2.5 bottom-[calc(10px+env(safe-area-inset-bottom))] z-30 grid translate-y-0 transition-[translate,visibility] transition-discrete duration-200 ease-calm data-bar-hidden:invisible data-bar-hidden:translate-y-full data-bar-hidden:duration-150 grid-cols-2 gap-2.5 rounded-full bg-white p-2 shadow-float md:hidden"
 >
   <a href={clinic.phone.tel} aria-label={`${t.call.label}: ${clinic.phone.local}`} class:list={[btn, 'bg-navy text-white hover:bg-navy-hover']}>
     <Icon name="phone" className="size-5 shrink-0" />
@@ -26,3 +27,15 @@ const btn = 'inline-flex min-h-13 items-center justify-center gap-2.5 rounded-fu
     <span class="sr-only">({t.a11y.newTab})</span>
   </a>
 </nav>
+
+<script is:inline>
+  {
+    const bar = document.getElementById('call-bar');
+    const seen = new Set();
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => seen[e.isIntersecting ? 'add' : 'delete'](e.target));
+      bar.toggleAttribute('data-bar-hidden', seen.size > 0);
+    });
+    document.querySelectorAll('[data-cta]').forEach((el) => io.observe(el));
+  }
+</script>

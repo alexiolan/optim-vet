@@ -24,7 +24,7 @@ const chip = 'relative flex min-h-11 items-center gap-2 rounded-full bg-white py
     <div>
       <h1 id="hero-title" class="rise max-w-[15ch] text-[clamp(2.4rem,4vw,3.5rem)] leading-[1.08] font-extrabold tracking-[-0.015em] text-navy" style="--i:0">{h.title}</h1>
       <p class="rise mt-6 max-w-[46ch] text-[1.09375rem] leading-[1.6] md:text-[1.1875rem]" style="--i:1">{h.lead}</p>
-      <div class="rise mt-9 flex flex-wrap gap-3" style="--i:2">
+      <div data-cta class="rise mt-9 flex flex-wrap gap-3" style="--i:2">
         <a href={clinic.phone.tel} class:list={[btn, 'bg-navy text-white hover:bg-navy-hover']}>
           <Icon name="phone" className="size-5 shrink-0" />
           {h.call}

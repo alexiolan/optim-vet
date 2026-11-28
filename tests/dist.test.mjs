@@ -265,3 +265,13 @@ test('menu closes at lg; review buttons use aria-disabled, never disabled', () =
   assert.doesNotMatch(js, /\.disabled\s*=/);
   tags(section(h, 'reviews'), 'button').forEach((b) => assert.doesNotMatch(attr(b, 'class'), /(^|\s)disabled:/));
 }));
+
+test('mobile call bar: visible by default, hook on hero and contact CTAs, observer present', () => each((h) => {
+  const nav = tags(h, 'nav').find((t) => attr(t, 'id') === 'call-bar');
+  assert.ok(nav, 'bar nav missing');
+  assert.ok(!has(nav, 'data-bar-hidden') && !has(nav, 'hidden'));
+  assert.match(nav, /md:hidden/);
+  assert.match(section(h, 'contact'), /data-cta/);
+  assert.match(h.slice(0, h.indexOf('id="call-bar"')), /data-cta/);
+  assert.match(h, /new IntersectionObserver/);
+}));
