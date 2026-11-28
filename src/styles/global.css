@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@import "@fontsource-variable/nunito";
+
+@theme {
+  --color-*: initial;
+  --color-white: #FFFFFF;
+  --color-linen: #FAF5EF;
+  --color-sand: #F0E6DA;
+  --color-navy: #1B3260;
+  --color-navy-hover: #142751;
+  --color-blue: #4499D0;
+  --color-sky: #DCEDF8;
+  --color-sky-hover: #CDE4F4;
+  --color-ink: #4B4A55;
+  --color-link: #1F6AA0;
+  --color-honey: #E3A33B;
+  --color-mist: #DCE5F2;
+
+  --font-sans: "Nunito Variable", system-ui, sans-serif;
+  --container-wrap: 1200px;
+  --ease-calm: cubic-bezier(.23, 1, .32, 1);
+
+  --radius-tile: 22px;
+  --radius-tile-sm: 20px;
+  --radius-panel: 24px;
+  --radius-card: 32px;
+  --radius-card-sm: 26px;
+  --radius-photo: 48px;
+  --radius-slab: 56px;
+  --radius-slab-sm: 36px;
+
+  --shadow-hair: 0 1px 0 var(--color-sand);
+  --shadow-card: 0 1px 0 var(--color-sand), 0 18px 40px -24px rgb(27 50 96 / .35);
+  --shadow-photo: 0 30px 60px -30px rgb(27 50 96 / .45);
+  --shadow-float: 0 12px 32px -10px rgb(27 50 96 / .4);
+  --inset-shadow-sand: inset 0 0 0 1.5px var(--color-sand);
+}
+
+:root {
+  --header-h: 64px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-h: 92px;
+  }
+}
+
+html {
+  color-scheme: light;
+  background: var(--color-linen);
+  color: var(--color-ink);
+  scroll-padding-top: calc(var(--header-h) + 12px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-navy);
+  outline-offset: 3px;
+  border-radius: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
