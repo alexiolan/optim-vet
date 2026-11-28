@@ -85,7 +85,7 @@
 
 html {
   color-scheme: light;
-  background: var(--color-linen);
+  background: var(--color-navy);
   color: var(--color-ink);
   scroll-padding-top: calc(var(--header-h) + 12px);
 }
