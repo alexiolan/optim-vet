@@ -25,5 +25,3 @@ export const clinic = {
     aufpet: 'https://www.youtube.com/watch?v=5ywESBOcHhs',
   },
 } as const;
-
-export type HoursKey = 'weekdays' | 'weekend';

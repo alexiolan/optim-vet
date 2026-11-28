@@ -20,17 +20,15 @@ export function Quote({ quote, locale, variant }: { quote: QuoteData; locale: Lo
       <strong className={`block font-extrabold text-navy ${variant === 'bubble' ? 'text-lg' : ''}`}>{quote.author}</strong>
       {translated ? `${t.reviews.source} (${t.reviews.translatedFrom}) · ` : t.reviews.source}
       {translated && (
-        <>
-          <a
-            href={quote.url ?? clinic.mapsPlaceUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${t.reviews.original}: ${quote.author} (${t.a11y.newTab})`}
-            className="text-link underline underline-offset-2"
-          >
-            {t.reviews.original}
-          </a>
-        </>
+        <a
+          href={clinic.mapsPlaceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${t.reviews.original}: ${quote.author} (${t.a11y.newTab})`}
+          className="text-link underline underline-offset-2"
+        >
+          {t.reviews.original}
+        </a>
       )}
     </figcaption>
   );

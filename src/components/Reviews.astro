@@ -12,6 +12,7 @@ interface Props {
 }
 
 const { locale } = Astro.props;
+const fill = Number((clinic.rating.value % 1).toFixed(2));
 const t = getDict(locale);
 const btn =
   'grid size-12 place-items-center rounded-full bg-white text-navy inset-shadow-sand transition-[opacity,scale] duration-180 ease-calm active:scale-97 aria-disabled:opacity-40';
@@ -21,8 +22,8 @@ const btn =
   <svg width="0" height="0" aria-hidden="true" class="absolute">
     <defs>
       <linearGradient id="rating-fill">
-        <stop offset=".6" stop-color="#E3A33B"></stop>
-        <stop offset=".6" stop-color="#E3A33B" stop-opacity="0"></stop>
+        <stop offset={fill} style="stop-color:var(--color-honey)"></stop>
+        <stop offset={fill} style="stop-color:var(--color-honey);stop-opacity:0"></stop>
       </linearGradient>
     </defs>
   </svg>

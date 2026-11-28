@@ -1,4 +1,4 @@
-export type QuoteData = { author: string; lang: 'ro' | 'ru'; text: string; translation: string; url?: string };
+export type QuoteData = { author: string; lang: 'ro' | 'ru'; text: string; translation: string };
 
 export const reviews: QuoteData[] = [
   {
