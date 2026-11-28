@@ -5,7 +5,7 @@ export const ro = {
   meta: {
     title: 'Optim-Vet: clinică veterinară la Ciocana, Chișinău',
     description:
-      'Clinică veterinară pe Bd. Mircea cel Bătrân 34/6, la Ciocana, Chișinău. Deschis în fiecare zi. Sună și programează-te.',
+      'Clinică veterinară pe Bd. Mircea cel Bătrân 34/6, la Ciocana, Chișinău. Deschis în fiecare zi. Sună la clinică.',
     ogLocale: 'ro_MD',
   },
   skip: 'Sari la conținut',
