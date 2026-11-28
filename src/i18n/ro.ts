@@ -70,6 +70,15 @@ export const ro = {
     translatedFrom: 'traducere din rusă',
     original: 'Original',
   },
+  gallery: {
+    title: 'Din viața clinicii',
+    lead: 'Pacienții noștri, echipa și clinica din Ciocana.',
+    dialog: 'Galerie foto',
+    prev: 'Fotografia anterioară',
+    next: 'Fotografia următoare',
+    close: 'Închide',
+    enlarge: 'mărește',
+  },
   footer: {
     address: 'Ne găsești',
     hours: 'Program',

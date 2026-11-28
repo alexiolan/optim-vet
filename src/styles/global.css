@@ -111,6 +111,18 @@ html {
     dialog[open] {
       translate: 0 -8px;
     }
+
+    #lightbox[open] img {
+      scale: .98;
+    }
+  }
+
+  #lightbox img {
+    transition: scale 200ms var(--ease-calm);
+  }
+
+  #lightbox :focus-visible {
+    outline-color: var(--color-white);
   }
 }
 

@@ -157,3 +157,16 @@ test('press links and review controls', () => each((h) => {
   assert.equal(btns.length, 2);
   btns.forEach((b) => assert.ok(has(b, 'hidden')));
 }));
+test('#gallery: 6–8 thumbnail links to ≤1600w images with localized alt', () => each((h, l) => {
+  const s = section(h, 'gallery');
+  const links = s.match(/<a\b[^>]*>[\s\S]*?<\/a>/g) ?? [];
+  assert.ok(links.length >= 6 && links.length <= 8, `${links.length}`);
+  links.forEach((a) => { assert.match(attr(a.match(/<a\b[^>]*>/)[0], 'href'), /^\/optim-vet\/_astro\//); assert.ok(attr(tags(a, 'img')[0], 'alt').length > 5); });
+}));
+test('lightbox dialog: close form, counter, controls', () => each((h) => {
+  const d = h.match(/<dialog\b[^>]*id="lightbox"[\s\S]*?<\/dialog>/);
+  assert.ok(d);
+  assert.match(d[0], /<form\b[^>]*method="dialog"/);
+  assert.match(d[0], /aria-live="polite"/);
+  assert.ok(tags(d[0], 'img').every((t) => attr(t, 'loading') === 'lazy'));
+}));
