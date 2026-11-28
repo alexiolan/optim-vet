@@ -171,3 +171,19 @@ html {
     }
   }
 }
+
+.bubble {
+  position: relative;
+}
+
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -26px;
+  width: 52px;
+  height: 52px;
+  background: var(--color-white);
+  border-radius: 0 0 18px 0;
+  transform: translateX(-50%) rotate(45deg);
+}

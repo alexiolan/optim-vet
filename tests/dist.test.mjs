@@ -131,3 +131,29 @@ test('price CTA and also line keep a single space after the colon', () => {
   assert.ok(text(page.ro).includes('Și după operație: staționar'));
   assert.ok(text(page.ru).includes('И после операции: стационар'));
 });
+
+test('#about and #reviews: every blockquote sits in a figure with a figcaption', () => each((h) => {
+  for (const id of ['about', 'reviews']) {
+    const s = section(h, id);
+    const figs = s.match(/<figure\b[\s\S]*?<\/figure>/g) ?? [];
+    assert.ok(figs.length >= (id === 'about' ? 3 : 4));
+    figs.forEach((f) => { assert.match(f, /<blockquote\b[^>]*lang="(ro|ru)"/); assert.match(f, /<figcaption\b/); });
+  }
+}));
+test('RU marks every translated quote (reviews + 3 stories); RO shows none', () => {
+  const n = (h, s) => h.split(s).length - 1;
+  assert.equal(n(page.ru, '(перевод с румынского)'), n(page.ru, 'data-review') + 3);
+  assert.equal(n(page.ro, '(traducere din rusă)'), 0);
+});
+test('customer "first in Moldova" claim never appears in headings or meta description', () => each((h) => {
+  const claim = /prim[aăe]\b[^<]*Moldov|перв[^<]*Молдов/i;
+  assert.doesNotMatch((h.match(/<h[1-3]\b[\s\S]*?<\/h[1-3]>/g) ?? []).join(' '), claim);
+  assert.doesNotMatch(attr(tags(h, 'meta').find((t) => attr(t, 'name') === 'description'), 'content'), claim);
+}));
+test('press links and review controls', () => each((h) => {
+  const a = tags(section(h, 'about'), 'a');
+  for (const id of ['dOh4Us0r0Nc', '5ywESBOcHhs']) assert.ok(a.some((t) => attr(t, 'href')?.includes(id) && attr(t, 'target') === '_blank'));
+  const btns = tags(section(h, 'reviews'), 'button');
+  assert.equal(btns.length, 2);
+  btns.forEach((b) => assert.ok(has(b, 'hidden')));
+}));

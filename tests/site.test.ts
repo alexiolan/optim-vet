@@ -1,9 +1,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { mapsEmbedUrl, newsSource, formatNewsDate, veterinaryCareJsonLd } from '../src/lib/site.ts';
 import { clinic } from '../src/data/clinic.ts';
+import { reviews, stories } from '../src/data/reviews.ts';
 
 const srcFiles = (dir = 'src') => readdirSync(dir, { recursive: true, withFileTypes: true })
   .filter((e) => e.isFile()).map((e) => join(e.parentPath, e.name));
@@ -43,4 +44,21 @@ test('no hardcoded base path in src', () => {
 });
 test('Romanian copy uses comma-below ș ț', () => {
   assert.doesNotMatch(readFileSync('src/i18n/ro.ts', 'utf8'), /[şţŞŢ]/);
+});
+
+const RESEARCH = '../research/browser-findings.md';
+const norm = (s: string) => s.replace(/[„“”"«»]/g, '"').replace(/\s+/g, ' ').trim();
+
+test('quote lengths and author format', () => {
+  for (const q of reviews) { assert.ok(q.text.length <= 280 && q.translation.length <= 280, q.author); }
+  for (const q of stories) { assert.ok(q.text.length <= 240 && q.translation.length <= 240, q.pet); }
+  for (const q of [...reviews, ...stories]) assert.match(q.author, /^\p{Lu}\p{Ll}+ \p{Lu}\.$/u);
+  assert.deepEqual(stories.map((s) => s.pet).sort(), ['Buffy', 'Luna', 'Rici']);
+  assert.ok(reviews.length >= 4 && reviews.length <= 5);
+});
+test('quotes are verbatim from research (cuts only as [...])', { skip: !existsSync(RESEARCH) }, () => {
+  const src = norm(readFileSync(RESEARCH, 'utf8'));
+  for (const q of [...reviews, ...stories])
+    for (const frag of q.text.split('[...]').map(norm).filter((f) => f.length >= 12))
+      assert.ok(src.includes(frag), `not in research: "${frag}"`);
 });

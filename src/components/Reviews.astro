@@ -1,0 +1,91 @@
+---
+import { Icon } from './Icon.tsx';
+import { Quote } from './Quote.tsx';
+import { reviews } from '../data/reviews.ts';
+import { clinic } from '../data/clinic.ts';
+import { getDict } from '../i18n/index.ts';
+import type { Locale } from '../i18n/index.ts';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDict(locale);
+const btn =
+  'grid size-12 place-items-center rounded-full bg-white text-navy inset-shadow-sand transition-[opacity,scale] duration-180 ease-calm active:scale-97 disabled:opacity-40';
+---
+
+<section id="reviews" aria-labelledby="reviews-title" class="pt-14 pb-14 md:pt-18 md:pb-20">
+  <svg width="0" height="0" aria-hidden="true" class="absolute">
+    <defs>
+      <linearGradient id="rating-fill">
+        <stop offset=".6" stop-color="#E3A33B"></stop>
+        <stop offset=".6" stop-color="#E3A33B" stop-opacity="0"></stop>
+      </linearGradient>
+    </defs>
+  </svg>
+  <div class="mx-auto max-w-wrap px-4.5 md:px-6">
+    <h2 id="reviews-title" class="sr-only">{t.reviews.title}</h2>
+    <ul
+      id="reviews-track"
+      tabindex="0"
+      aria-label={t.reviews.track}
+      class="flex snap-x snap-mandatory gap-6 overflow-x-auto overscroll-x-contain rounded-photo pt-2 pb-10 [padding-inline:max(0px,calc((100%-820px)/2))] [scrollbar-color:var(--color-sand)_transparent] [scrollbar-width:thin]"
+    >
+      {
+        reviews.map((r) => (
+          <li data-review class="flex shrink-0 basis-[min(820px,86%)] snap-center flex-col">
+            <Quote quote={r} locale={locale} variant="bubble" />
+          </li>
+        ))
+      }
+    </ul>
+    <div class="flex justify-center gap-3">
+      <button type="button" hidden aria-controls="reviews-track" aria-label={t.reviews.prev} class:list={[btn, 'prev']}>
+        <Icon name="chevron-left" className="size-6" />
+      </button>
+      <button type="button" hidden aria-controls="reviews-track" aria-label={t.reviews.next} class:list={[btn, 'next']}>
+        <Icon name="chevron-right" className="size-6" />
+      </button>
+    </div>
+    <p class="mt-7 flex flex-wrap items-center justify-center gap-2.5 text-base font-bold text-navy tabular-nums">
+      <span aria-hidden="true" class="flex gap-0.75">
+        <Icon name="star" className="size-5 fill-honey stroke-none" />
+        <Icon name="star" className="size-5 fill-honey stroke-none" />
+        <Icon name="star" className="size-5 fill-honey stroke-none" />
+        <Icon name="star" className="size-5 fill-honey stroke-none" />
+        <Icon name="star" className="size-5 fill-[url(#rating-fill)] stroke-honey" strokeWidth={1.4} />
+      </span>
+      {t.reviews.ratingLine(clinic.rating.value, clinic.rating.count)}
+    </p>
+    <p class="mt-3 text-center text-[1.0625rem]">
+      <a href={clinic.mapsPlaceUrl} target="_blank" rel="noopener noreferrer" class="text-link underline underline-offset-2">
+        {t.reviews.all}<span class="sr-only"> ({t.a11y.newTab})</span>
+      </a>
+    </p>
+  </div>
+</section>
+
+<script>
+  const track = document.getElementById('reviews-track')!;
+  const prev = document.querySelector<HTMLButtonElement>('#reviews button.prev')!;
+  const next = document.querySelector<HTMLButtonElement>('#reviews button.next')!;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const step = (dir: number) =>
+    track.scrollBy({
+      left: dir * ((track.firstElementChild as HTMLElement).offsetWidth + 24),
+      behavior: reduced.matches ? 'auto' : 'smooth',
+    });
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    prev.disabled = track.scrollLeft <= 1;
+    next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+  };
+  prev.hidden = next.hidden = false;
+  prev.onclick = () => step(-1);
+  next.onclick = () => step(1);
+  track.addEventListener('scroll', () => (frame ||= requestAnimationFrame(update)), { passive: true });
+  update();
+</script>
