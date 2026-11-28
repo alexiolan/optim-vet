@@ -22,16 +22,16 @@ const btn =
       <h2 id="gallery-title" class="text-[clamp(2rem,3.2vw,2.75rem)] leading-[1.1] font-extrabold tracking-[-0.01em] text-navy">{t.title}</h2>
       <p class="mt-3.5 max-w-[46ch] text-lg">{t.lead}</p>
     </div>
-    <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5 lg:grid-cols-4">
+    <ul class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
       {
         gallery.map(({ image, alt }, i) => (
-          <li class="reveal" style={`--i:${i % 4}`}>
+          <li class="reveal" style={`--i:${i % 3}`}>
             <a href={full[i].src} class="block rounded-tile md:rounded-card">
               <Image
                 src={image}
                 alt={alt[locale]}
                 widths={[320, 640]}
-                sizes="(min-width: 1024px) 280px, (min-width: 768px) 33vw, 50vw"
+                sizes="(min-width: 768px) 33vw, 50vw"
                 class="aspect-square w-full rounded-tile object-cover md:rounded-card"
               />
               <span class="sr-only"> ({t.enlarge})</span>

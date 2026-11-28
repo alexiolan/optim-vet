@@ -1,6 +1,5 @@
 import type { ImageMetadata } from 'astro';
 import spaniel from '../assets/gallery/interior-spaniel-shelves.jpg';
-import doorSign from '../assets/gallery/logo-door-sign.jpg';
 import examTable from '../assets/gallery/nurse-exam-table.jpg';
 import catCone1 from '../assets/gallery/patient-cat-cone-1.jpg';
 import catCone2 from '../assets/gallery/patient-cat-cone-2.jpg';
@@ -30,13 +29,6 @@ export const gallery: {
     alt: {
       ro: 'Pisică gri cu alb, cu guler de protecție, pe o pernă verde',
       ru: 'Серо-белая кошка в защитном воротнике на зелёной подушке',
-    },
-  },
-  {
-    image: doorSign,
-    alt: {
-      ro: 'Afișul Optim-Vet pe ușa de sticlă a clinicii',
-      ru: 'Табличка Optim-Vet на стеклянной двери клиники',
     },
   },
   {
