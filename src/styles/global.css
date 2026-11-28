@@ -85,7 +85,8 @@
 
 html {
   color-scheme: light;
-  background: var(--color-navy);
+  background: var(--color-linen);
+  overscroll-behavior-y: none;
   color: var(--color-ink);
   scroll-padding-top: calc(var(--header-h) + 12px);
 }

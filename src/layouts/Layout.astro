@@ -47,7 +47,7 @@ const jsonLd = JSON.stringify(veterinaryCareJsonLd({ url, image: ogImage }));
     {fonts.map((href) => <link rel="preload" as="font" type="font/woff2" href={href} crossorigin />)}
     <script type="application/ld+json" set:html={jsonLd} />
   </head>
-  <body class="bg-linen font-sans text-ink">
+  <body class="font-sans text-ink">
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-navy focus:px-5 focus:py-3 focus:font-extrabold focus:text-white"
