@@ -12,7 +12,7 @@ interface Props {
 
 const { locale } = Astro.props;
 const t = getDict(locale);
-const links = (['services', 'about', 'reviews', 'news', 'contact'] as const).map((id) => ({ id, label: t.nav[id] }));
+const links = (['about', 'services', 'equipment', 'contact'] as const).map((id) => ({ id, label: t.nav[id] }));
 const round = 'inline-flex size-12 shrink-0 items-center justify-center rounded-full bg-white text-navy inset-shadow-sand';
 ---
 

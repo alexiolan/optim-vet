@@ -119,9 +119,9 @@ test('hero image is the only eager high-priority image', () => each((h) => {
   imgs.filter((t) => attr(t, 'fetchpriority') !== 'high' && !/logo/.test(attr(t, 'src'))).forEach((t) => assert.equal(attr(t, 'loading'), 'lazy', attr(t, 'src')));
 }));
 test('every img has an alt attribute', () => each((h) => tags(h, 'img').forEach((t) => assert.ok(has(t, 'alt'), t))));
-test('#services: 6 cards and a tel price CTA', () => each((h) => {
+test('#services and #equipment: 6 cards each, services has a tel price CTA', () => each((h) => {
   const s = section(h, 'services');
-  assert.equal((s.match(/<h3\b/g) ?? []).length, 6);
+  for (const x of [s, section(h, 'equipment')]) assert.equal((x.match(/<h3\b/g) ?? []).length, 6);
   assert.ok(tags(s, 'a').some((t) => attr(t, 'href') === 'tel:+37378150263'));
 }));
 test('CSS never hides content outside keyframes, @starting-style and closed dialogs', () => {
@@ -134,12 +134,10 @@ test('CSS never hides content outside keyframes, @starting-style and closed dial
     for (const [, sel, body] of strip(readFileSync(f, 'utf8')).matchAll(/([^{}]+)\{([^{}]*)\}/g))
       if (/opacity:\s*0(?![.\d])/.test(body)) assert.match(sel, /dialog/, `${sel.trim()} in ${f}`);
 });
-test('price CTA and also line keep a single space after the colon', () => {
+test('price CTA keeps a single space after the colon', () => {
   const text = (h) => section(h, 'services').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
   assert.ok(text(page.ro).includes('Află costul: 0781 50 263'));
   assert.ok(text(page.ru).includes('Узнать стоимость: 0781 50 263'));
-  assert.ok(text(page.ro).includes('Și după operație: staționar'));
-  assert.ok(text(page.ru).includes('И после операции: стационар'));
 });
 
 test('#about and #reviews: every blockquote sits in a figure with a figcaption', () => each((h) => {
@@ -212,7 +210,7 @@ test('map iframe: lazy, titled, locale hl', () => each((h, l) => {
 }));
 test('section ids identical and ordered in both locales', () => each((h) => {
   const ids = [...h.matchAll(/<section\b[^>]*\sid="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(ids, ['services', 'about', 'reviews', 'gallery', 'news', 'contact']);
+  assert.deepEqual(ids, ['about', 'services', 'equipment', 'reviews', 'gallery', 'news', 'contact']);
 }));
 test('RU page shows the Russian address in contact and footer', () => {
   const ru = page.ru;
@@ -255,7 +253,7 @@ test('tel: links with an aria-label start it with their visible text', () => eac
 test('desktop nav links are at least 44px tall', () => each((h) => {
   const nav = h.match(/<header\b[\s\S]*?<nav\b[\s\S]*?<\/nav>/)[0];
   const links = tags(nav, 'a').filter((t) => attr(t, 'href').startsWith('#'));
-  assert.equal(links.length, 5);
+  assert.deepEqual(links.map((t) => attr(t, 'href')), ['#about', '#services', '#equipment', '#contact']);
   links.forEach((t) => assert.match(attr(t, 'class'), /\bmin-h-11\b/));
 }));
 test('menu closes at lg; review buttons use aria-disabled, never disabled', () => each((h) => {

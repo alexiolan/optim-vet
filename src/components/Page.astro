@@ -4,6 +4,7 @@ import Header from './Header.astro';
 import Hero from './Hero.astro';
 import Services from './Services.astro';
 import About from './About.astro';
+import Equipment from './Equipment.astro';
 import Reviews from './Reviews.astro';
 import Gallery from './Gallery.astro';
 import News from './News.astro';
@@ -23,8 +24,9 @@ const { locale } = Astro.props;
   <Header locale={locale} />
   <main id="main">
     <Hero locale={locale} />
-    <Services locale={locale} />
     <About locale={locale} />
+    <Services locale={locale} />
+    <Equipment locale={locale} />
     <Reviews locale={locale} />
     <Gallery locale={locale} />
     <News locale={locale} />
