@@ -179,27 +179,12 @@ test('lightbox dialog: close form, counter, controls', () => each((h) => {
   assert.ok(tags(d[0], 'img').every((t) => attr(t, 'loading') === 'lazy'));
 }));
 
-test('#news: 3–6 cards, label matches link host, new tab, RU translation note', () => each((h, l) => {
-  const cards = section(h, 'news').match(/<article\b[\s\S]*?<\/article>/g) ?? [];
-  assert.ok(cards.length >= 3 && cards.length <= 6, `${cards.length}`);
-  for (const c of cards) {
-    const a = tags(c, 'a'); assert.equal(a.length, 1);
-    const host = new URL(attr(a[0], 'href')).hostname;
-    const label = /instagram\.com$/.test(host) ? 'Instagram' : /facebook\.com$/.test(host) ? 'Facebook' : assert.fail(host);
-    assert.ok(c.replace(/<[^>]+>/g, ' ').includes(label));
-    assert.equal(attr(a[0], 'target'), '_blank'); assert.match(attr(a[0], 'rel'), /noopener/);
-    assert.match(c, /<time\b[^>]*datetime="/);
-    if (l === 'ru') assert.ok(c.includes('(перевод)'));
-  }
-  assert.ok(tags(section(h, 'news'), 'a').some((t) => attr(t, 'href') === 'https://www.instagram.com/clinica_veterinara_optimvet/'));
-}));
-
 test('#contact: actionable details come before the map iframe', () => each((h) => {
   const s = section(h, 'contact').replace(/&amp;/g, '&');
   const at = (re) => s.search(re);
   const iframe = at(/<iframe\b/);
   assert.ok(iframe > 0);
-  for (const re of [/href="tel:\+37378150263"/, /href="mailto:optimvet@yahoo\.com"/, /href="https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=47\.0538665,28\.8914815"/, /href="https:\/\/www\.google\.com\/maps\?cid=6931025681988965398"/, /<address\b/, /<table\b/])
+  for (const re of [/href="tel:\+37378150263"/, /href="mailto:optimvet@yahoo\.com"/, /href="https:\/\/www\.google\.com\/maps\/dir\/\?api=1&destination=47\.0538665,28\.8914815"/, /href="https:\/\/www\.google\.com\/maps\?cid=6931025681988965398"/, /href="https:\/\/www\.instagram\.com\/clinica_veterinara_optimvet\/"/, /<address\b/, /<table\b/])
     assert.ok(at(re) > -1 && at(re) < iframe, String(re));
 }));
 test('map iframe: lazy, titled, locale hl', () => each((h, l) => {
@@ -210,7 +195,7 @@ test('map iframe: lazy, titled, locale hl', () => each((h, l) => {
 }));
 test('section ids identical and ordered in both locales', () => each((h) => {
   const ids = [...h.matchAll(/<section\b[^>]*\sid="([^"]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(ids, ['about', 'services', 'equipment', 'reviews', 'gallery', 'news', 'contact']);
+  assert.deepEqual(ids, ['about', 'services', 'equipment', 'gallery', 'reviews', 'contact']);
 }));
 test('RU page shows the Russian address in contact and footer', () => {
   const ru = page.ru;
